@@ -1,0 +1,14 @@
+[
+  {"model": "mascotas.producto", "pk": 1, "fields": {"nombre": "Alimento seco para perro adulto 4 kg", "categoria": "alimento", "especie": "perro", "precio": "389.00", "existencias": 25, "descripcion": "Croquetas para perro adulto de raza mediana."}},
+  {"model": "mascotas.producto", "pk": 2, "fields": {"nombre": "Alimento seco para cachorro 2 kg", "categoria": "alimento", "especie": "perro", "precio": "259.00", "existencias": 18, "descripcion": "Croquetas para cachorros de hasta 12 meses."}},
+  {"model": "mascotas.producto", "pk": 3, "fields": {"nombre": "Alimento seco para gato adulto 3 kg", "categoria": "alimento", "especie": "gato", "precio": "329.00", "existencias": 30, "descripcion": "Croquetas para gato adulto, sabor pollo."}},
+  {"model": "mascotas.producto", "pk": 4, "fields": {"nombre": "Alimento húmedo para gato (lata)", "categoria": "alimento", "especie": "gato", "precio": "28.50", "existencias": 80, "descripcion": "Lata individual de 85 g, sabor atún."}},
+  {"model": "mascotas.producto", "pk": 5, "fields": {"nombre": "Antipulgas en pipeta para perro", "categoria": "antipulgas", "especie": "perro", "precio": "175.00", "existencias": 40, "descripcion": "Una pipeta mensual. No usar en perros menores de 3 meses."}},
+  {"model": "mascotas.producto", "pk": 6, "fields": {"nombre": "Antipulgas en pipeta para gato", "categoria": "antipulgas", "especie": "gato", "precio": "165.00", "existencias": 35, "descripcion": "Una pipeta mensual. Solo para gatos."}},
+  {"model": "mascotas.producto", "pk": 7, "fields": {"nombre": "Arena aglomerante 10 kg", "categoria": "arena", "especie": "gato", "precio": "199.00", "existencias": 22, "descripcion": "Arena que forma terrones, fácil de limpiar."}},
+  {"model": "mascotas.producto", "pk": 8, "fields": {"nombre": "Arena de sílice 4 kg", "categoria": "arena", "especie": "gato", "precio": "149.00", "existencias": 0, "descripcion": "Arena absorbente de bajo polvo."}},
+  {"model": "mascotas.producto", "pk": 9, "fields": {"nombre": "Pelota de goma", "categoria": "juguete", "especie": "perro", "precio": "59.00", "existencias": 50, "descripcion": "Pelota resistente para morder."}},
+  {"model": "mascotas.producto", "pk": 10, "fields": {"nombre": "Ratón con hierba gatera", "categoria": "juguete", "especie": "gato", "precio": "45.00", "existencias": 60, "descripcion": "Juguete de tela relleno de hierba gatera."}},
+  {"model": "mascotas.producto", "pk": 11, "fields": {"nombre": "Kit de cuidado para cachorro", "categoria": "kit", "especie": "perro", "precio": "420.00", "existencias": 12, "descripcion": "Cepillo, shampoo, cortaúñas y juguete."}},
+  {"model": "mascotas.producto", "pk": 12, "fields": {"nombre": "Kit de cuidado para gato", "categoria": "kit", "especie": "gato", "precio": "380.00", "existencias": 14, "descripcion": "Cepillo, shampoo, rascador pequeño y juguete."}}
+]

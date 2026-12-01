@@ -1,0 +1,13 @@
+Reparto de clases en el dataset:
+nivel_atencion
+leve           21.0
+normal         42.0
+prioritaria    25.6
+urgente        11.4
+
+                  algoritmo  exactitud validacion_cruzada  recall_urgente  segundos_entrenando
+Árbol de decisión (prof. 8)      0.724      0.724 ± 0.007           0.612                 0.17
+        Regresión logística      0.742      0.736 ± 0.011           0.709                 0.75
+              Random Forest      0.770      0.768 ± 0.011           0.722                 5.31
+          Gradient Boosting      0.760      0.762 ± 0.009           0.652                13.19
+         Red neuronal (MLP)      0.767      0.765 ± 0.009           0.775                54.79
