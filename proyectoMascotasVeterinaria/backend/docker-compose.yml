@@ -1,7 +1,8 @@
-# Cuatro piezas, cada una en su contenedor:
+# Cinco piezas, cada una en su contenedor:
 #   gateway    nginx, la única puerta de entrada (puerto 8080)
 #   pedidos    Django: catálogo y solicitudes con folio. Guarda en PostgreSQL
 #   recomendar Flask: el modelo (.joblib) y las reglas de seguridad. No toca la base de datos
+#   asistente  Flask: el chat. Modelo de intenciones y corpus; consulta a pedidos y recomendar
 #   db         PostgreSQL
 # Además "migrar" corre una sola vez: crea las tablas y carga los productos de prueba.
 
@@ -48,6 +49,12 @@ services:
   recomendar:
     build: ./recomendar
 
+  asistente:
+    build: ./asistente
+    environment:
+      PEDIDOS_URL: http://pedidos:8000
+      RECOMENDAR_URL: http://recomendar:8002
+
   gateway:
     image: nginx:1.27-alpine
     ports:
@@ -59,6 +66,7 @@ services:
     depends_on:
       - pedidos
       - recomendar
+      - asistente
 
 volumes:
   datos:

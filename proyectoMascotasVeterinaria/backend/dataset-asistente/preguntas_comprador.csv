@@ -1,0 +1,115 @@
+texto,intencion
+hola,saludo
+buenas,saludo
+buenos días,saludo
+buenas tardes,saludo
+buenas noches,saludo
+qué tal,saludo
+hola buenas tardes,saludo
+hey hola,saludo
+qué onda,saludo
+saludos,saludo
+hola ¿hay alguien?,saludo
+buen día,saludo
+hola buen día,saludo
+holaa,saludo
+muy buenas,saludo
+hola qué tal,saludo
+¿cómo va mi solicitud MAS-4F2A?,rastreo_folio
+dónde está mi solicitud,rastreo_folio
+quiero consultar mi folio,rastreo_folio
+consulta el folio MAS-7FB8,rastreo_folio
+estado de mi solicitud,rastreo_folio
+ya registraron mi solicitud MAS-0A1B,rastreo_folio
+revisa el folio MAS-9C3D,rastreo_folio
+qué nivel salió en mi folio,rastreo_folio
+tengo un folio y quiero saber qué pasó,rastreo_folio
+mi folio es MAS-1234,rastreo_folio
+cómo quedó mi solicitud,rastreo_folio
+busca mi solicitud por favor,rastreo_folio
+folio MAS-AB12,rastreo_folio
+quiero saber el resultado de mi solicitud,rastreo_folio
+me das el estado del folio MAS-5E6F,rastreo_folio
+rastrear mi solicitud,rastreo_folio
+estatus de mi folio,rastreo_folio
+en qué nivel quedó el folio MAS-77AA,rastreo_folio
+mi perro vomita y no quiere comer ¿qué tan urgente es?,pregunta_urgencia
+mi gato no come desde ayer,pregunta_urgencia
+qué tan grave es que mi perro tenga diarrea,pregunta_urgencia
+debo llevar a mi gato al veterinario hoy,pregunta_urgencia
+mi perro tiene una herida ¿es urgente?,pregunta_urgencia
+mi gato respira raro,pregunta_urgencia
+mi perro cojea desde hace dos días ¿es grave?,pregunta_urgencia
+cómo sé si mi mascota necesita atención urgente,pregunta_urgencia
+mi cachorro vomitó varias veces,pregunta_urgencia
+mi gato está muy decaído,pregunta_urgencia
+mi perro tuvo una convulsión,pregunta_urgencia
+mi mascota sangra ¿qué hago?,pregunta_urgencia
+es urgente que lo lleve al veterinario,pregunta_urgencia
+mi perro tose mucho ¿es grave?,pregunta_urgencia
+cuánta prisa tiene mi mascota para ser atendida,pregunta_urgencia
+mi gato lleva un día sin comer,pregunta_urgencia
+mi perro se rasca mucho ¿debo preocuparme?,pregunta_urgencia
+necesito saber el nivel de atención de mi mascota,pregunta_urgencia
+mi cachorro tiene diarrea desde hace horas,pregunta_urgencia
+mi gato no toma agua,pregunta_urgencia
+tienen arena para gato,buscar_producto
+quiero comprar alimento para perro,buscar_producto
+busco antipulgas,buscar_producto
+qué juguetes tienen para gatos,buscar_producto
+me interesa un kit de cuidado,buscar_producto
+cuánto cuesta el alimento para cachorro,buscar_producto
+tienen croquetas,buscar_producto
+necesito arena sanitaria,buscar_producto
+venden pelotas para perro,buscar_producto
+qué productos tienen,buscar_producto
+muéstrame el catálogo,buscar_producto
+busco comida para mi gato,buscar_producto
+tienen antipulgas para perro,buscar_producto
+quiero ver los kits,buscar_producto
+precio de la arena aglomerante,buscar_producto
+hay alimento húmedo,buscar_producto
+ofrecen juguetes,buscar_producto
+dónde encuentro alimento para gato,buscar_producto
+tienen algo para las pulgas,buscar_producto
+quiero un juguete para mi perro,buscar_producto
+a qué hora abren,info_clinica
+cuál es el horario de la clínica,info_clinica
+dónde están ubicados,info_clinica
+cada cuánto se desparasita un cachorro,info_clinica
+qué vacunas necesita un cachorro,info_clinica
+aceptan pagos con tarjeta,info_clinica
+hacen cirugías,info_clinica
+cuánto cuesta una consulta,info_clinica
+atienden los domingos,info_clinica
+cuándo se vacuna un gato,info_clinica
+qué documentos necesito para una consulta,info_clinica
+tienen servicio a domicilio,info_clinica
+cuál es la política de devoluciones,info_clinica
+puedo cancelar una cita,info_clinica
+dan constancia de vacunación,info_clinica
+cada cuánto hay que bañar a un perro,info_clinica
+a qué edad se esteriliza un gato,info_clinica
+cuántas veces al día debe comer un cachorro,info_clinica
+qué pasa si no vacuno a mi perro,info_clinica
+cuál es el teléfono de la clínica,info_clinica
+cuál es la capital de Francia,no_se
+cuéntame un chiste,no_se
+qué clima hace hoy,no_se
+quién ganó el partido,no_se
+ayúdame con mi tarea de matemáticas,no_se
+recomiéndame una película,no_se
+cuánto es dos más dos,no_se
+cómo hago un pastel,no_se
+qué hora es en Tokio,no_se
+quién eres,no_se
+asdfgh,no_se
+dame la receta de tacos,no_se
+cómo reparo mi computadora,no_se
+cuál es el mejor celular,no_se
+háblame de política,no_se
+qué opinas del fútbol,no_se
+traduce esto al inglés,no_se
+quién descubrió América,no_se
+escríbeme un poema,no_se
+cuánto cuesta un boleto de avión,no_se

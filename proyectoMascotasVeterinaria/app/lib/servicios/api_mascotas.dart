@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../modelos/caso.dart';
+import '../modelos/mensaje.dart';
 import '../modelos/producto.dart';
 import '../modelos/recomendacion.dart';
 import '../modelos/solicitud.dart';
@@ -112,6 +113,15 @@ Future<List<Solicitud>> listarSolicitudes() async {
   return (datos['pedidos'] as List<dynamic>)
       .map((item) => Solicitud.fromJson(item as Map<String, dynamic>))
       .toList();
+}
+
+Future<RespuestaAsistente> preguntarAsistente(String mensaje) async {
+  final datos = await _llamar(() => http.post(
+        Uri.parse('$urlBase/mascotas/asistente/'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'mensaje': mensaje}),
+      ));
+  return RespuestaAsistente.fromJson(datos);
 }
 
 Future<Recomendacion> consultarFolio(String folio) async {

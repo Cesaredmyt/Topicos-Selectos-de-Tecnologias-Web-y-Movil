@@ -19,6 +19,7 @@ jobs:
         run: |
           curl -sf --retry 30 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/salud/pedidos
           curl -sf --retry 30 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/salud/recomendar
+          curl -sf --retry 30 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/salud/asistente
       - name: Catalogo, recomendacion y folio
         run: |
           curl -sf http://127.0.0.1:8080/mascotas/productos/
@@ -27,6 +28,11 @@ jobs:
           FOLIO=$(curl -sf -H "Content-Type: application/json" -d "$CASO" http://127.0.0.1:8080/mascotas/pedidos/ | jq -r .folio)
           curl -sf "http://127.0.0.1:8080/mascotas/pedidos/$FOLIO/"
           curl -sf http://127.0.0.1:8080/mascotas/pedidos/ | grep "$FOLIO"
+      - name: Asistente
+        run: |
+          URL=http://127.0.0.1:8080/mascotas/asistente/
+          curl -sf -H "Content-Type: application/json" -d '{"mensaje":"a que hora abren los sabados"}' $URL | grep horarios_clinica
+          curl -sf -H "Content-Type: application/json" -d '{"mensaje":"tienen arena para gato"}' $URL | grep buscar_producto
       - name: Registros si algo falla
         if: failure()
         run: docker compose logs

@@ -1,4 +1,4 @@
-# Mascotas / veterinaria — Proyecto 1
+# Mascotas / veterinaria — Proyectos 1 y 2
 
 Cesar Enrique Díaz Maldonado — 22121331
 
@@ -6,7 +6,8 @@ Recomienda el nivel de atención de una mascota (leve, normal, prioritaria o urg
 
 ```
 Flutter ──► gateway (nginx :8080) ──► pedidos (Django): catálogo y solicitudes con folio
-                                  └─► recomendar (Flask): modelos .joblib + reglas
+                                  ├─► recomendar (Flask): modelos .joblib + reglas
+                                  └─► asistente (Flask): intención + documentos de la clínica
 ```
 
 ## Correr con Docker
@@ -69,8 +70,25 @@ Después se copian los tres `.joblib` a `backend/recomendar/modelo/`.
 | `POST /mascotas/pedidos/` | Recomienda, guarda y da el folio |
 | `GET /mascotas/pedidos/` | Lista las 50 solicitudes más recientes |
 | `GET /mascotas/pedidos/<folio>/` | Consulta por folio |
+| `POST /mascotas/asistente/` | Pregunta al asistente: `{"mensaje": "..."}` |
 
 El análisis de patrones está en `docs/analisis_patrones.md`.
+
+## Asistente (Proyecto 2)
+
+Un clasificador de intención (TF-IDF + regresión logística) decide qué se pregunta. Según el caso, el asistente consulta el servicio de pedidos (folio y catálogo), revisa que el recomendador esté disponible o busca el trozo más parecido en `backend/asistente/corpus/`. No genera texto: contesta con lo que encontró y dice de dónde salió. Tampoco decide urgencias, para eso manda a la sección Atención.
+
+Los horarios y la política de citas del corpus son datos de ejemplo.
+
+Para reentrenar el clasificador:
+
+```
+cd backend/dataset-asistente
+pip install -r ../asistente/requirements.txt
+python entrenar_asistente.py
+```
+
+Después se copia el `.joblib` a `backend/asistente/modelo/`. El índice de los documentos se arma solo al construir la imagen (`python indexar.py`).
 
 ## GitHub Actions
 
@@ -95,3 +113,25 @@ Caso: perro con picazón desde hace 30 horas, sin comer ni tomar agua.
 **4. Consulta por folio**
 
 ![Consulta](docs/capturas/4-consulta-por-folio.jpg)
+
+## Capturas del asistente
+
+**Saludo**
+
+![Saludo](docs/capturas/5-asistente-saludo.jpg)
+
+**Consulta de un folio (servicio de pedidos)**
+
+![Consulta de un folio (servicio de pedidos)](docs/capturas/6-asistente-folio.jpg)
+
+**Pregunta de la clínica (documentos)**
+
+![Pregunta de la clínica (documentos)](docs/capturas/7-asistente-documentos.jpg)
+
+**Pregunta fuera del tema**
+
+![Pregunta fuera del tema](docs/capturas/8-asistente-fuera-de-tema.jpg)
+
+**Pregunta de urgencia: manda al recomendador**
+
+![Pregunta de urgencia: manda al recomendador](docs/capturas/9-asistente-urgencia.jpg)

@@ -72,6 +72,12 @@ class DetalleServicios extends StatelessWidget {
     return 'Modelos listos: ${nombres.join(', ')}';
   }
 
+  String _detalleAsistente() {
+    final d = datos['asistente'];
+    if (d == null) return 'El chat no puede contestar; lo demás sigue funcionando.';
+    return '${d['documentos']} documentos en el índice (${d['trozos']} trozos)';
+  }
+
   Widget _servicio(String clave, String nombre, String funcion, String detalle) {
     final estado = estados[clave] ?? EstadoServicio.pendiente;
     final (texto, revisado) = switch (estado) {
@@ -117,6 +123,8 @@ class DetalleServicios extends StatelessWidget {
           _servicio('pedidos', 'Pedidos', 'Catálogo, solicitudes y folios', _detallePedidos()),
           const Divider(height: 1, color: Colores.borde),
           _servicio('recomendar', 'Recomendar', 'Modelos y reglas de seguridad', _detalleRecomendar()),
+          const Divider(height: 1, color: Colores.borde),
+          _servicio('asistente', 'Asistente', 'Chat: intenciones y documentos', _detalleAsistente()),
         ],
       ),
     );

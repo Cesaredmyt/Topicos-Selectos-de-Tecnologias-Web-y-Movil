@@ -18,7 +18,7 @@ class BarraSuperior extends StatelessWidget {
     required this.accion,
   });
 
-  Widget _enlace(int i) {
+  Widget _enlace(int i, {bool apilado = false}) {
     final activa = elegida == i;
     final color = activa ? Colores.acentoOscuro : Colores.pagina;
     return Semantics(
@@ -28,21 +28,28 @@ class BarraSuperior extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         onTap: () => alElegir(i),
         child: Container(
-          margin: const EdgeInsets.only(left: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          // Con cuatro secciones, en el celular cada una necesita ir más apretada.
+          margin: const EdgeInsets.only(left: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
           decoration: BoxDecoration(
             color: activa ? Colores.acentoSuave : Colors.transparent,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Row(
+          child: Flex(
+            // En el celular el icono va arriba del nombre para que se lea completo.
+            direction: apilado ? Axis.vertical : Axis.horizontal,
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(secciones[i].$1, size: 17, color: color),
-              const SizedBox(width: 6),
-              Text(
-                secciones[i].$2,
-                style: TextStyle(fontSize: 14, fontWeight: activa ? FontWeight.w700 : FontWeight.w500, color: color),
+              const SizedBox(width: 6, height: 3),
+              Flexible(
+                child: Text(
+                  secciones[i].$2,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 13, fontWeight: activa ? FontWeight.w700 : FontWeight.w500, color: color),
+                ),
               ),
             ],
           ),
@@ -83,7 +90,7 @@ class BarraSuperior extends StatelessWidget {
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Row(children: [marca, const Spacer(), accion]),
                       ),
-                      Row(children: [for (var i = 0; i < secciones.length; i++) Expanded(child: _enlace(i))]),
+                      Row(children: [for (var i = 0; i < secciones.length; i++) Expanded(child: _enlace(i, apilado: true))]),
                     ],
                   )
                 : Row(

@@ -1,4 +1,4 @@
-# Proyecto 1 — Análisis de patrones (Mascotas / veterinaria)
+# Proyectos 1 y 2 — Análisis de patrones (Mascotas / veterinaria)
 
 Cesar Enrique Díaz Maldonado — 22121331
 
@@ -26,6 +26,15 @@ No usé *Observer* porque después de guardar no pasa nada más.
 | Composición de widgets | `app/lib/widgets/` | Repetir el mismo campo en varios lados |
 | Estado local con `setState` | `pantallas/atencion.dart` y `catalogo.dart` | Usar un manejador de estado que la app no necesita |
 | Secciones que conservan estado | `app/lib/main.dart` | Perder lo escrito al cambiar de sección |
+
+## Proyecto 2: el asistente
+
+| Patrón o decisión | Archivo | Qué evita |
+| --- | --- | --- |
+| Adapter | `asistente/clientes.py` | Que el asistente dependa de las direcciones y el formato de los otros servicios |
+| Cliente y servidor separados | `app/lib/servicios/api_mascotas.dart` y `asistente/app.py` | Meter el modelo y los documentos dentro de la app |
+| Estados del chat | `app/lib/pantallas/chat_asistente.dart` | Mandar dos veces o dejar a la persona sin saber qué pasa: vacío, enviando, respuesta o error |
+| Recomendador y asistente separados | `recomendar/` y `asistente/` | Que dos partes decidan la urgencia: el asistente solo remite al recomendador |
 
 ## Un caso donde las reglas corrigen al modelo
 
