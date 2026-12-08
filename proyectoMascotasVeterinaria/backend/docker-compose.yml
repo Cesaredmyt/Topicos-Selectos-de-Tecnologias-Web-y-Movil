@@ -1,0 +1,64 @@
+# Cuatro piezas, cada una en su contenedor:
+#   gateway    nginx, la única puerta de entrada (puerto 8080)
+#   pedidos    Django: catálogo y solicitudes con folio. Guarda en PostgreSQL
+#   recomendar Flask: el modelo (.joblib) y las reglas de seguridad. No toca la base de datos
+#   db         PostgreSQL
+# Además "migrar" corre una sola vez: crea las tablas y carga los productos de prueba.
+
+x-django: &django
+  build: ./pedidos
+  image: mascotas-pedidos
+  environment:
+    DJANGO_DEBUG: "0"
+    DJANGO_SECRET_KEY: cambiar-en-produccion
+    DJANGO_ALLOWED_HOSTS: pedidos,localhost,127.0.0.1
+    POSTGRES_HOST: db
+    POSTGRES_DB: mascotas
+    POSTGRES_USER: mascotas
+    POSTGRES_PASSWORD: mascotas
+    RECOMENDAR_URL: http://recomendar:8002
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mascotas
+      POSTGRES_USER: mascotas
+      POSTGRES_PASSWORD: mascotas
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mascotas"]
+      interval: 2s
+      retries: 30
+
+  migrar:
+    <<: *django
+    command: sh -c "python manage.py migrate --noinput && python manage.py loaddata productos.json"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  pedidos:
+    <<: *django
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+  recomendar:
+    build: ./recomendar
+
+  gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # La app Flutter web, si se construyó con "flutter build web" (opcional).
+      - ../app/build/web:/usr/share/nginx/html:ro
+    depends_on:
+      - pedidos
+      - recomendar
+
+volumes:
+  datos:
