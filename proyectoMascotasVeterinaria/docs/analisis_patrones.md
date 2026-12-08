@@ -2,7 +2,7 @@
 
 Cesar Enrique Díaz Maldonado — 22121331
 
-Usé un gateway (nginx), `pedidos` (Django) y `recomendar` (Flask). El enunciado pide monolito, pero lo separé para que, si falla el modelo, sigan funcionando el catálogo y el registro.
+Usé un gateway (nginx), `pedidos` (Django), `recomendar` (Flask) y, en el Proyecto 2, `asistente` (Flask). El enunciado pide monolito, pero lo separé para que, si falla el modelo, sigan funcionando el catálogo y el registro.
 
 ## Patrones del backend
 
@@ -31,7 +31,9 @@ No usé *Observer* porque después de guardar no pasa nada más.
 
 | Patrón o decisión | Archivo | Qué evita |
 | --- | --- | --- |
-| Adapter | `asistente/clientes.py` | Que el asistente dependa de las direcciones y el formato de los otros servicios |
+| Adapter | `asistente/asistente.py` (`clasificar`) y `app/lib/modelos/mensaje.dart` | Que el resto dependa del formato del modelo o del JSON: salen una intención y unas etiquetas claras |
+| Cliente de los otros servicios | `asistente/clientes.py` | Repetir direcciones, tiempo de espera y errores en cada consulta |
+| Modelo cargado en el servidor | `asistente/app.py` y `asistente.py` (`obtener_modelo`) | Entrenar o cargar el `.joblib` en cada petición: se entrena aparte y se carga una vez |
 | Cliente y servidor separados | `app/lib/servicios/api_mascotas.dart` y `asistente/app.py` | Meter el modelo y los documentos dentro de la app |
 | Estados del chat | `app/lib/pantallas/chat_asistente.dart` | Mandar dos veces o dejar a la persona sin saber qué pasa: vacío, enviando, respuesta o error |
 | Recomendador y asistente separados | `recomendar/` y `asistente/` | Que dos partes decidan la urgencia: el asistente solo remite al recomendador |

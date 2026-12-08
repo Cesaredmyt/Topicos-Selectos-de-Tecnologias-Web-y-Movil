@@ -13,9 +13,12 @@ RUTA_MODELO = Path(__file__).resolve().parent / "modelo" / "modelo_asistente.job
 # Si el modelo no está al menos así de seguro, se toma como "no sé".
 UMBRAL_CONFIANZA = 0.35
 # Si el modelo dice "no sé" pero un documento se parece bastante, se contesta con el documento.
-PARECIDO_PARA_RESCATAR = 0.32
+PARECIDO_PARA_RESCATAR = 0.41
 
 PATRON_FOLIO = re.compile(r"\bMAS-[A-Z0-9]{4}\b", re.IGNORECASE)
+
+# «¿Por qué me salió prioritaria?» habla de una solicitud ya hecha: se contesta con su folio.
+PATRON_POR_QUE = re.compile(r"por\s*qu[eé].*(sali[oó]|qued[oó])", re.IGNORECASE)
 
 PALABRAS_SOBRANTES = {
     "tienen", "quiero", "comprar", "busco", "para", "necesito", "venden", "ofrecen", "cuanto",
@@ -104,14 +107,21 @@ def _por_productos(texto, consultas):
     return {"productos": elegidos, "respuesta": f"Esto encontré: {lista}."}
 
 
-def _fuente(trozo):
-    return [{"documento": trozo["documento"], "titulo": trozo["titulo"], "parecido": trozo["parecido"]}]
+SEPARADOR = chr(10) * 2  # un renglón en blanco entre trozos
 
 
-def _por_documentos(trozo):
-    if trozo is None:
+def _fuentes(trozos):
+    return [{"documento": t["documento"], "titulo": t["titulo"], "parecido": t["parecido"]} for t in trozos]
+
+
+def _texto(trozos):
+    return SEPARADOR.join(t["texto"] for t in trozos)
+
+
+def _por_documentos(trozos):
+    if not trozos:
         return {"respuesta": RESPUESTA_SIN_DOCUMENTO}
-    return {"respuesta": trozo["texto"], "fuentes": _fuente(trozo)}
+    return {"respuesta": _texto(trozos), "fuentes": _fuentes(trozos)}
 
 
 def responder(texto, consultas, indice):
@@ -124,7 +134,7 @@ def responder(texto, consultas, indice):
     folio = PATRON_FOLIO.search(texto)
     intencion, confianza = clasificar(texto)
     # Si viene un folio escrito, es una consulta de folio aunque el modelo dude.
-    if folio:
+    if folio or PATRON_POR_QUE.search(texto):
         intencion = "rastreo_folio"
     salida.update(intencion=intencion, confianza=round(confianza, 3))
 
@@ -142,18 +152,18 @@ def responder(texto, consultas, indice):
         respuesta = RESPUESTA_URGENCIA
         if estado != 200:
             respuesta += " Ahora mismo el recomendador no responde: si te preocupa, llama o ve a la clínica."
-        trozo = buscar(indice, texto)
-        if trozo:
-            respuesta += f" De nuestros documentos: {trozo['texto']}"
-            salida["fuentes"] = _fuente(trozo)
+        trozos = buscar(indice, texto)
+        if trozos:
+            respuesta += f"{SEPARADOR}De nuestros documentos: {_texto(trozos)}"
+            salida["fuentes"] = _fuentes(trozos)
         salida["respuesta"] = respuesta
     elif intencion == "info_clinica":
         salida.update(_por_documentos(buscar(indice, texto)))
     else:
-        trozo = buscar(indice, texto)
-        if trozo and trozo["parecido"] >= PARECIDO_PARA_RESCATAR:
+        trozos = buscar(indice, texto)
+        if trozos and trozos[0]["parecido"] >= PARECIDO_PARA_RESCATAR:
             salida["intencion"] = "info_clinica"
-            salida.update(_por_documentos(trozo))
+            salida.update(_por_documentos(trozos))
         else:
             salida["respuesta"] = RESPUESTA_FUERA_DE_DOMINIO
     return {**salida, "servicios": consultas.usados}

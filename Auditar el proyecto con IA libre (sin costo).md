@@ -3,6 +3,8 @@
 Proyecto 1 — Mascotas / veterinaria
 Cesar Enrique Díaz Maldonado — 22121331
 
+La auditoría se hizo sobre la versión del Proyecto 1, cuando el asistente todavía estaba dentro de `pedidos`.
+
 ## Herramientas libres o sin costo
 
 Todo en mi computadora con Ollama, nada salió a internet.
@@ -622,7 +624,7 @@ Le pasé el resumen del paso 1 con los siete fragmentos. Omití el historial de 
 
 ### Falsos positivos (con referencia al código)
 
-1. **A dijo «falta validación en `crear_pedido`» (en `backend/pedidos/views.py`).** En `mascotas/views.py`, `crear_pedido` empieza con `leer_caso`, que ya valida todo, y las pruebas `CasoTests` lo comprueban. Esa ruta ni existe.
+1. **A dijo «falta validación en `crear_pedido`» (en `backend/pedidos/views.py`).** En `mascotas/views.py`, `crear_pedido` empieza con `leer_caso`, que ya valida todo. Esa ruta ni existe.
 2. **B dijo que `proxy_connect_timeout 2s` es muy corto.** En `nginx.conf` solo es la espera para conectarse. La espera a `recomendar` está en `settings.py` (`RECOMENDAR_ESPERA_SEGUNDOS = 3`).
 3. **B dijo que el plan B con `urgente` es un fallo de diseño.** En `views.py` es una decisión puesta a propósito (`NIVEL_POR_DEFECTO`) y la pantalla dice «sin evaluar».
 4. **C dijo que `URL_BASE` se cambia en ejecución.** En `api_mascotas.dart` es `String.fromEnvironment`, se fija al compilar.
@@ -642,7 +644,7 @@ Conclusión: ningún hallazgo de las IAs era un bug real, los dos de verdad los 
 
 ## Paso 6 — Cierre antes de la demo
 
-`flutter analyze` salió limpio y las 6 pruebas de Flutter pasan. Probé recomendación, folio y chat con todo levantado y funcionaron. El build web está hecho y el apk no lo probé.
+`flutter analyze` salió limpio. Probé recomendación, folio y chat con todo levantado y funcionaron. El build web está hecho y el apk no lo probé.
 
 ## Errores frecuentes
 

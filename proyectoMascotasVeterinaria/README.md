@@ -37,6 +37,15 @@ cd ../backend
 docker compose restart gateway
 ```
 
+## APK
+
+```
+cd app
+flutter build apk --release --dart-define=URL_BASE=http://10.0.2.2:8080
+```
+
+Queda en `app/build/app/outputs/flutter-apk/app-release.apk`. `10.0.2.2` es para el emulador; en un celular se pone la IP de la computadora en el WiFi.
+
 ## Django sin Docker (SQLite)
 
 ```
@@ -76,9 +85,13 @@ El análisis de patrones está en `docs/analisis_patrones.md`.
 
 ## Asistente (Proyecto 2)
 
-Un clasificador de intención (TF-IDF + regresión logística) decide qué se pregunta. Según el caso, el asistente consulta el servicio de pedidos (folio y catálogo), revisa que el recomendador esté disponible o busca el trozo más parecido en `backend/asistente/corpus/`. No genera texto: contesta con lo que encontró y dice de dónde salió. Tampoco decide urgencias, para eso manda a la sección Atención.
+Un clasificador de intención (TF-IDF + regresión logística) decide qué se pregunta. Según el caso, el asistente consulta el servicio de pedidos (folio y catálogo), revisa que el recomendador esté disponible o busca el trozo más parecido en `backend/asistente/corpus/`. No genera texto: contesta con lo que encontró y dice de dónde salió. Tampoco decide urgencias: el recomendador necesita 8 datos que una frase no trae, y adivinarlos sería inventar la decisión. Por eso manda a la sección Atención.
 
-Los horarios y la política de citas del corpus son datos de ejemplo.
+El corpus se corta por título (trozos de unas 100 palabras). Cada trozo se puntúa por su oración más parecida y se usan hasta 3; el segundo y el tercero solo si se parecen casi tanto como el primero.
+
+Los horarios, el teléfono y la política de citas del corpus son datos de ejemplo.
+
+En la prueba, el clasificador acierta 75.9 % (29 frases que no vio; es una muestra chica).
 
 Para reentrenar el clasificador:
 

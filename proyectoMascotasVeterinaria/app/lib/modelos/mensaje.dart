@@ -51,8 +51,8 @@ class RespuestaAsistente {
         respuesta: json['respuesta'] as String,
         origenes: [
           for (final s in (json['servicios'] as List<dynamic>? ?? []).cast<Map<String, dynamic>>()) _deServicio(s),
-          for (final f in (json['fuentes'] as List<dynamic>? ?? []).cast<Map<String, dynamic>>())
-            Origen('documento', _titulosDocumento[f['documento']] ?? f['documento'] as String),
+          for (final documento in {for (final f in (json['fuentes'] as List<dynamic>? ?? [])) (f as Map<String, dynamic>)['documento'] as String})
+            Origen('documento', _titulosDocumento[documento] ?? documento),
         ],
       );
 }

@@ -1,8 +1,10 @@
-"""Recuperación: parte los documentos en trozos, los indexa y busca el más parecido a una pregunta."""
+"""Recuperación: parte los documentos en trozos, los indexa y busca los más parecidos a una pregunta."""
 
+import re
 from pathlib import Path
 
 import joblib
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -11,9 +13,12 @@ CARPETA_CORPUS = CARPETA / "corpus"
 RUTA_INDICE = CARPETA / "indice" / "indice.joblib"
 
 # Parecido mínimo (de 0 a 1) para contestar con un trozo. Por debajo se dice que no se encontró.
-# Se ajustó probando: las preguntas con respuesta salen de 0.36 para arriba y las que no la tienen
-# (precios de consulta, orden en recepción) salen de 0.23 para abajo.
-PARECIDO_MINIMO = 0.28
+# Se ajustó probando: las preguntas con respuesta salen de 0.41 para arriba y las que no la tienen
+# (precios, ubicación, orden en recepción) salen de 0.32 para abajo.
+PARECIDO_MINIMO = 0.36
+# Se traen hasta 3 trozos, pero el segundo y el tercero solo si se parecen casi tanto como el primero.
+MAXIMO_TROZOS = 3
+CERCA_DEL_MEJOR = 0.8
 
 # Palabras que están en casi todas las preguntas y no ayudan a distinguir documentos.
 PALABRAS_VACIAS = {
@@ -60,12 +65,24 @@ def _normalizar(texto):
 
 
 def construir_indice():
-    """TF-IDF por grupos de letras, para que «vacuna», «vacunan» y «vacunación» se parezcan."""
+    """TF-IDF por grupos de letras, para que «vacuna», «vacunan» y «vacunación» se parezcan.
+
+    Cada oración se indexa junto con su título. Un trozo vale lo que su oración más parecida:
+    si se comparara el trozo completo, al ser largo todo se parecería muy poco.
+    """
     trozos = leer_corpus()
-    # El título se repite para que pese más que el resto del texto.
-    textos = [_normalizar(f"{t['titulo']} {t['titulo']} {t['texto']}") for t in trozos]
+    oraciones, de_que_trozo = [], []
+    for numero, trozo in enumerate(trozos):
+        for oracion in [trozo["titulo"]] + re.split(r"(?<=[.?!])\s+", trozo["texto"]):
+            oraciones.append(_normalizar(f"{trozo['titulo']} {oracion}"))
+            de_que_trozo.append(numero)
     vectorizador = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
-    return {"trozos": trozos, "vectorizador": vectorizador, "matriz": vectorizador.fit_transform(textos)}
+    return {
+        "trozos": trozos,
+        "vectorizador": vectorizador,
+        "matriz": vectorizador.fit_transform(oraciones),
+        "de_que_trozo": np.array(de_que_trozo),
+    }
 
 
 def cargar_indice():
@@ -73,12 +90,12 @@ def cargar_indice():
 
 
 def buscar(indice, pregunta):
-    """Devuelve el trozo más parecido (con su «parecido») o None si ninguno alcanza el mínimo."""
+    """Devuelve de 0 a 3 trozos (con su «parecido»), del más parecido al menos."""
     limpia = _normalizar(pregunta)
     if not limpia:
-        return None
-    parecidos = cosine_similarity(indice["vectorizador"].transform([limpia]), indice["matriz"])[0]
-    mejor = parecidos.argmax()
-    if parecidos[mejor] < PARECIDO_MINIMO:
-        return None
-    return {**indice["trozos"][mejor], "parecido": round(float(parecidos[mejor]), 3)}
+        return []
+    por_oracion = cosine_similarity(indice["vectorizador"].transform([limpia]), indice["matriz"])[0]
+    parecidos = np.array([por_oracion[indice["de_que_trozo"] == n].max() for n in range(len(indice["trozos"]))])
+    minimo = max(PARECIDO_MINIMO, parecidos.max() * CERCA_DEL_MEJOR)
+    orden = parecidos.argsort()[::-1][:MAXIMO_TROZOS]
+    return [{**indice["trozos"][i], "parecido": round(float(parecidos[i]), 3)} for i in orden if parecidos[i] >= minimo]
