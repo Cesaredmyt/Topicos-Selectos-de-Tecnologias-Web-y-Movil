@@ -72,6 +72,10 @@ Después se copian los tres `.joblib` a `backend/recomendar/modelo/`.
 
 El análisis de patrones está en `docs/analisis_patrones.md`.
 
+## GitHub Actions
+
+El archivo `.github/workflows/mascotas.yml` (en la raíz del repo) levanta el backend y lo prueba, y construye la web y el apk. Corre al subir cambios de esta carpeta o a mano desde la pestaña **Actions → Run workflow**; la web y el apk se descargan de ahí.
+
 ## Capturas
 
 Caso: perro con picazón desde hace 30 horas, sin comer ni tomar agua.

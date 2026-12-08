@@ -1,0 +1,61 @@
+name: Mascotas
+
+on:
+  push:
+    branches: [main]
+    paths: ["proyectoMascotasVeterinaria/**", ".github/workflows/mascotas.yml"]
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proyectoMascotasVeterinaria/backend
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Esperar a los servicios
+        run: |
+          curl -sf --retry 30 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/salud/pedidos
+          curl -sf --retry 30 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/salud/recomendar
+      - name: Catalogo, recomendacion y folio
+        run: |
+          curl -sf http://127.0.0.1:8080/mascotas/productos/
+          CASO='{"especie":"perro","edad_meses":36,"sintoma":"picazon","horas_sintoma":30,"come_y_toma":0,"sangrado_convulsion":0,"vacunas_al_dia":1,"medicacion":"sin_medicacion"}'
+          curl -sf -H "Content-Type: application/json" -d "$CASO" http://127.0.0.1:8080/mascotas/recomendar/ | grep prioritaria
+          FOLIO=$(curl -sf -H "Content-Type: application/json" -d "$CASO" http://127.0.0.1:8080/mascotas/pedidos/ | jq -r .folio)
+          curl -sf "http://127.0.0.1:8080/mascotas/pedidos/$FOLIO/"
+          curl -sf http://127.0.0.1:8080/mascotas/pedidos/ | grep "$FOLIO"
+      - name: Registros si algo falla
+        if: failure()
+        run: docker compose logs
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proyectoMascotasVeterinaria/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build web --release
+      - run: flutter build apk --release --dart-define=URL_BASE=http://10.0.2.2:8080
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mascotas-web
+          path: proyectoMascotasVeterinaria/app/build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mascotas-apk
+          path: proyectoMascotasVeterinaria/app/build/app/outputs/flutter-apk/app-release.apk
